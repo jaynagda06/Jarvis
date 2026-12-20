@@ -1,0 +1,55 @@
+slug: system_info
+name: System Info
+description: Report this PC's operating system, CPU, memory, disks, GPU and Jarvis's
+  own status (voice, LLM, skills).
+kind: builtin
+version: 1
+author: jarvis
+entrypoint: steps.py
+triggers:
+- system info
+- system information
+- pc specs
+- computer specs
+- my specs
+- hardware specs
+- check my pc
+- pc status
+- system status
+- how much ram
+- free disk space
+- disk space
+- cpu usage
+- battery status
+keywords:
+- system
+- specs
+- ram
+- memory
+- disk
+- cpu
+- gpu
+- hardware
+requires_internet: false
+permissions:
+- system_read
+questions:
+- Would you like a full systems report (CPU, RAM, disks, GPU), or just one thing such
+  as free disk space or memory?
+- Should I include Jarvis's own status too — which voice, language model and skills
+  are installed?
+plan_steps:
+- Read the OS, CPU, memory and disk statistics
+- Collect GPU and Jarvis component status
+- Summarise the report in plain language
+sources:
+- Windows system APIs via Python (platform, shutil, ctypes, PowerShell CIM)
+stats:
+  uses: 4
+  successes: 4
+  last_used: '2026-12-21T01:11:28'
+  last_ok: true
+  last_result: 'This is VBeast running Windows 11 (10.0.26300). CPU: AMD Ryzen 7 8845HS
+    w/ Radeon 780M Graphics with 16 logical cores. Memory: 2.6 GB free of 15.2 GB
+    (83% in use). Drive C:\: 76.2 GB free of 299.0 GB. Drive D:\: 367.5 GB free of
+    653.1 GB. G'

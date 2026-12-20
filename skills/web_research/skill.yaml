@@ -1,0 +1,54 @@
+slug: web_research
+name: Web Research
+description: Search the web, read the best sources and answer a question with a short
+  spoken summary plus cited links. Requires the user's internet permission for the
+  task.
+kind: builtin
+version: 1
+author: jarvis
+entrypoint: steps.py
+triggers:
+- search the web
+- search online
+- look up online
+- research online
+- on the internet
+- latest news
+- what's the latest
+- 'who is '
+- what is the capital
+- 'tell me about '
+- 'google '
+keywords:
+- search
+- research
+- internet
+- web
+- online
+- lookup
+- news
+- wikipedia
+requires_internet: true
+permissions:
+- internet
+questions:
+- What exactly would you like me to find out, and would a short summary or the full
+  details with links suit you better?
+- Should I stick to official or well-known sources, and how recent does the information
+  need to be?
+- Would you like me to save the findings as a note I can reuse later?
+plan_steps:
+- Search the web for the question
+- Read the most reliable matching pages
+- Summarise the findings with source links and save the notes
+sources:
+- ddgs web search
+stats:
+  uses: 5
+  successes: 4
+  last_used: '2026-12-21T01:09:55'
+  last_ok: true
+  last_result: 'Guido van Rossum began working on Python in the late 1980s as a successor
+    to the ABC programming language. Last Updated : 23 Jul, 2025 Python is a highly
+    versatile programming language that''s used across many fields and industries
+    due to it'

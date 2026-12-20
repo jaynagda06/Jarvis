@@ -1,0 +1,124 @@
+# Jarvis configuration
+# All paths are absolute Windows paths using forward slashes
+
+wake_words:
+  - "jarvis"
+  - "hey jarvis"
+  # Add custom wake words here (openWakeWord models go in models/wake_words/)
+  # - "computer"
+  # - "hey computer"
+
+model:
+  # Local Hugging Face model id or path. Download once with internet, then offline.
+  # Examples: "Qwen/Qwen2.5-0.5B-Instruct", "microsoft/Phi-3.5-mini-instruct",
+  #           "google/gemma-2-2b-it", or a local folder path.
+  model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+  model_dir: "D:/Projects/Jarvis/models/hf/"
+  device: "cpu"          # "cpu" or "cuda" if you have a GPU
+  torch_dtype: "auto"    # "auto", "float16", "bfloat16", "float32"
+  max_new_tokens: 1024
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
+
+agent:
+  language: "auto"           # auto | en | hi | hinglish (for replies)
+  speak: true                # Jarvis talks back in the JARVIS voice
+  greet_on_start: true       # "All systems online..." when Jarvis launches
+  always_cross_question: true
+  min_questions: 2
+  max_questions: 5
+  listen_timeout_s: 8        # seconds of mic listening after the wake word
+  console_input: true        # you can also type commands in the terminal
+  skill_timeout_s: 600       # max seconds for one skill run (Blender can take a while)
+
+stt:
+  enabled: true
+  model_size: "small"      # faster-whisper: tiny, base, small, medium, large-v3
+  language: "auto"         # "en", "hi", or "auto" for Hinglish auto-detect
+  compute_type: "int8"     # "int8", "float16", "float32"
+  silence_s: 0.9           # stop recording after this much silence
+  max_record_s: 14
+  start_timeout_s: 5
+  auto_download: false     # true = let faster-whisper download the model on first wake (needs internet once)
+                           # Prefer: py -3 tools/setup_stt.py   (fetches the model ahead of time)
+
+tts:
+  engine: "auto"           # auto (piper -> sapi fallback) | piper | sapi | none
+  enabled: true
+  voice: "jarvis"          # JARVIS-style British voice: jgkawell/jarvis (MIT, community-trained)
+  model_path: "D:/Projects/Jarvis/models/piper/jarvis/jarvis-high.onnx"
+  config_path: "D:/Projects/Jarvis/models/piper/jarvis/jarvis-high.onnx.json"
+  hindi_model: "D:/Projects/Jarvis/models/piper/hi_IN-pratham-medium.onnx"
+  hindi_config: "D:/Projects/Jarvis/models/piper/hi_IN-pratham-medium.onnx.json"
+  length_scale: 1.0        # >1 slower / more deliberate, <1 faster
+  noise_scale: 0.667
+  noise_w_scale: 0.8
+  sentence_silence: 0.2
+  volume: 1.0
+  sapi_voice: ""           # fallback Windows voice name (auto prefers UK male voices)
+
+llm:
+  # Default backend uses the local Hugging Face model configured under `model:`.
+  # For a lighter setup you can point this at any OpenAI-style local server
+  # (LM Studio, llama.cpp server, vLLM, Ollama's /v1 endpoint):
+  backend: "transformers"  # transformers | openai_compatible | none
+  # base_url: "http://localhost:1234/v1"
+  # api_key: "lm-studio"
+  # model: "qwen2.5-3b-instruct"
+  max_new_tokens: 512
+  temperature: 0.4
+
+learning:
+  # Self-learning: when Jarvis lacks a skill it asks permission, researches the
+  # web, drafts a new skill in skills/<slug>/, and shows you the plan before use.
+  enabled: true
+  search_backend: "ddgs"   # ddgs (no API key) | wikipedia | none
+  max_results_per_query: 6
+  max_pages: 4
+  max_page_chars: 7000
+  timeout_s: 15
+  cache_dir: "D:/Projects/Jarvis/logs/web_cache"
+
+skills:
+  blender:
+    executable: ""         # auto-detected; or full path to blender.exe
+    output_dir: "D:/Projects/Jarvis/output/blender"
+    render: true
+    open_gui: true
+    timeout_s: 300
+  open_app:
+    dry_run: false
+  organize_folder:
+    dry_run: false
+
+ui:
+  # Holographic capsule: golden JARVIS energy sphere in an acrylic pill.
+  # Rendered by ui/orb_renderer.py through a per-pixel-alpha Win32 layered
+  # window (ui/holo_window.py) — no Tkinter involved.
+  # style: golden JARVIS hologram (palette lives in ui/orb_renderer.py)
+  position: "top-center"   # "top-center" or "custom" (then pill_x / pill_y apply)
+  top_margin: 26           # logical px from the top of the screen
+  pill_x: 100              # only used when position: "custom"
+  pill_y: 100
+  fps: 60                  # animation loop target
+  scale: 0                 # 0 = auto (Windows display scaling); or e.g. 1.0 / 1.25
+  hotkey: "Ctrl+Alt+J"     # global shortcut: opens the text box under the capsule
+                           # (right-click the capsule → "Type a command…" works too)
+  # Legacy keys kept for reference (ignored by the new renderer):
+  accent_color: "#00ffff"  # Cyan / Iron Man blue
+
+permissions:
+  block_payment_pages: true
+  require_confirm_before_write: true
+  require_confirm_before_delete: true
+  require_confirm_before_install: true
+  internet_off_by_default: true
+
+memory:
+  task_log_path: "D:/Projects/Jarvis/logs/task_log.jsonl"
+  skills_dir: "D:/Projects/Jarvis/skills"
+
+learn_by_watching:
+  enabled: false           # Flip to true when you want observation-based skill learning
+  capture_interval_ms: 1000

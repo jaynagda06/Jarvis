@@ -1,0 +1,89 @@
+slug: blender_model
+name: Blender 3D Model
+description: Design and build a 3D model in Blender from a plain-language description,
+  saving the .blend file and rendering a preview.
+kind: builtin
+version: 1
+author: jarvis
+entrypoint: steps.py
+triggers:
+- 3d model
+- 3d design
+- 3d object
+- 3d scene
+- 3d print
+- 3d
+- in blender
+- with blender
+- using blender
+- open blender
+- blender and
+- model in blender
+- model of a
+- model of an
+- make a model
+- create a model
+- build a model
+- design a model
+- pencil
+- mug
+- coffee mug
+- coffee cup
+- make a mug
+- make a table
+- build a table
+- create a table
+- design a table
+- table
+- wooden table
+- make a chair
+- build a chair
+- design a chair
+- create a chair
+- chair
+- wooden chair
+- dice
+keywords:
+- blender
+- bpy
+- model
+- mesh
+- 3d
+- sculpt
+- render
+- pencil
+- mug
+- cup
+- table
+- chair
+- dice
+- geometry
+- object
+requires_internet: false
+permissions:
+- filesystem_write
+- launch_app
+questions:
+- What exactly should the 3D model be, and roughly what proportions or style — e.g.
+  classic, stylised, low-poly?
+- Which colours or materials would you like, and is there a real-world size I should
+  match (for example 19 cm)?
+- How much detail do you want — a quick simple blockout or a detailed model with bevels
+  and finishing touches?
+- Should I save the .blend and a preview render in the output folder, then open the
+  model in the Blender window when it's done?
+plan_steps:
+- Turn your description into a Blender (bpy) recipe for the object
+- Run Blender headlessly to build the mesh and assign materials
+- Save the .blend file and render a preview PNG
+- Open the finished model in the Blender window (optional)
+sources:
+- Blender Python API reference — https://docs.blender.org/api/current/
+- Built-in procedural bpy templates (pencil, mug, table, dice, chair)
+stats:
+  uses: 12
+  successes: 11
+  last_used: '2026-12-21T01:11:29'
+  last_ok: true
+  last_result: 'Dry run complete: I wrote the Blender script for the mug (template
+    recipe) without launching Blender.'

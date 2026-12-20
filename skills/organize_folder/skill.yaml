@@ -1,0 +1,42 @@
+slug: organize_folder
+name: Organize Folder
+description: Tidy a folder by sorting loose files into Images, Documents, Videos, Audio, Archives, Code and Other subfolders, with a full undo log.
+kind: builtin
+version: 1
+author: jarvis
+entrypoint: steps.py
+triggers:
+  - "organize"
+  - "organise"
+  - "tidy"
+  - "sort the files"
+  - "sort files"
+  - "sort my downloads"
+  - "sort my folder"
+  - "clean up my downloads"
+  - "clean my folder"
+  - "clean up folder"
+  - "file organizer"
+  - "categorize files"
+  - "categorise files"
+keywords:
+  - folder
+  - files
+  - downloads
+  - desktop
+  - documents
+  - tidy
+  - sort
+requires_internet: false
+permissions:
+  - filesystem_move
+questions:
+  - "Which folder should I tidy, and should I organise it by file type (Images, Documents, Videos, Audio, Archives, Code) or some other scheme?"
+  - "Should I move the files into category subfolders in place, and leave anything I'm unsure about untouched?"
+  - "Would you like a preview of the moves first, or shall I go ahead and save an undo log so every move can be reversed?"
+plan_steps:
+  - "List the loose files in the folder (skipping hidden files, subfolders and shortcuts)"
+  - "Group each file by extension into a category subfolder"
+  - "Move files without overwriting anything, and write an undo log"
+sources:
+  - "File-type categorisation by extension; undo log in logs/skills/folder_moves/"

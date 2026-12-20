@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local data: voice models, logs, caches and generated output
+# (the Piper voice is downloaded again by tools/setup_voice.py)
+logs/
+models/
+output/
+
+# Build / OS
+build/
+dist/
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,38 @@
+slug: open_app
+name: Open Application
+description: Open an installed application on this PC (Notepad, Calculator, Paint, Explorer, browser, Blender, VS Code and more).
+kind: builtin
+version: 1
+author: jarvis
+entrypoint: steps.py
+triggers:
+  - "open notepad"
+  - "open calculator"
+  - "open paint"
+  - "open explorer"
+  - "open file explorer"
+  - "open settings"
+  - "open cmd"
+  - "open terminal"
+  - "open browser"
+  - "launch "
+  - "start app"
+  - "kholo"
+  - "open app"
+  - "open the app"
+keywords:
+  - open
+  - launch
+  - start
+  - run
+requires_internet: false
+permissions:
+  - launch_app
+questions:
+  - "Which application would you like me to open, and is it a desktop program or a website you had in mind?"
+  - "Should I just launch it in the background, or bring its window to the front for you?"
+plan_steps:
+  - "Identify the application you named"
+  - "Launch it through the normal Windows app loader"
+sources:
+  - "Windows ShellExecute / Start Menu shortcuts"
