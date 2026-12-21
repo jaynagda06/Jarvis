@@ -469,8 +469,10 @@ class HoloWindow:
     # Geometry
     # ------------------------------------------------------------------
     def move_to(self, x: int, y: int) -> None:
-        self.x = int(x)
-        self.y = int(y)
+        # Keep the overlay window fully on-screen so the capsule can never be dragged out of reach.
+        sw, sh = screen_metrics()
+        self.x = max(0, min(int(x), max(0, sw - self.width)))
+        self.y = max(0, min(int(y), max(0, sh - self.height)))
         user32.SetWindowPos(
             self.hwnd, None, self.x, self.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE
         )

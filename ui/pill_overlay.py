@@ -39,7 +39,7 @@ MAX_TEXT_W = 330.0     # logical px — longest body line before wrapping
 MAX_PANEL_W = 580.0    # logical px
 MAX_PANEL_H = 268.0    # logical px
 
-DEFAULT_IDLE_SUB = 'say "Jarvis" to wake me'
+DEFAULT_IDLE_SUB = 'say "Hey Jarvis" or press Ctrl+Alt+J'
 
 LOGICAL_WINDOW_W = 800
 LOGICAL_WINDOW_H = 340
@@ -162,8 +162,8 @@ class PillOverlay:
             data = json.loads(self._state_file().read_text(encoding="utf-8"))
             x, y = int(data["x"]), int(data["y"])
             sw, sh = screen_metrics()
-            # only reuse if it is still comfortably on-screen
-            if 0 <= x <= sw - 200 and 0 <= y <= sh - 100:
+            # only reuse if the whole overlay window is still on-screen
+            if 0 <= x <= sw - self.W and 0 <= y <= sh - self.H:
                 return self._clamp_xy(x, y)
         except Exception:
             pass

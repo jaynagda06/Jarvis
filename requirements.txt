@@ -8,8 +8,9 @@ numpy>=1.24.0         # audio buffers and voice-waveform envelopes
 
 # --- Voice (works offline after the one-time model downloads) ---
 piper-tts>=1.9.2      # JARVIS-style neural voice -> py -3 tools/setup_voice.py
-sounddevice>=0.5.0    # microphone capture (speech-to-text input)
+sounddevice>=0.5.0    # microphone capture (speech-to-text and wake word)
 faster-whisper>=1.0.0 # offline speech-to-text (CTranslate2 Whisper) -> py -3 tools/setup_stt.py
+openwakeword>=0.6.0   # local "Hey Jarvis" wake word -> py -3 tools/setup_wake.py
 
 # --- Self-learning from the web (used only after you allow internet for a task) ---
 ddgs>=9.0             # keyless DuckDuckGo meta-search client
@@ -21,10 +22,6 @@ ddgs>=9.0             # keyless DuckDuckGo meta-search client
 #     llm.backend: openai_compatible in config.yaml — no packages needed.
 # torch>=2.0.0
 # transformers>=4.45.0
-
-# --- Optional: voice wake word ("Jarvis" / "Hey Jarvis") without the hotkey.
-#     Without it use Ctrl+Alt+J, the right-click menu or console input.
-# openwakeword>=0.6.0
 
 # --- Optional: Windows UI Automation for future desktop-control skills ---
 # pywinauto>=0.6.8

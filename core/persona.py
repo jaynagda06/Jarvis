@@ -152,9 +152,9 @@ _PHRASES: dict[str, dict[str, str]] = {
         "hinglish": "Sir, details screen par likh di hain.",
     },
     "idle_hint": {
-        "en": 'say "Jarvis" or press Ctrl+Alt+J',
-        "hi": '"Jarvis" boliye ya Ctrl+Alt+J dabaiye',
-        "hinglish": '"Jarvis" boliye ya Ctrl+Alt+J dabaiye',
+        "en": 'say "Hey Jarvis" or press Ctrl+Alt+J',
+        "hi": '"Hey Jarvis" boliye ya Ctrl+Alt+J dabaiye',
+        "hinglish": '"Hey Jarvis" boliye ya Ctrl+Alt+J dabaiye',
     },
 }
 

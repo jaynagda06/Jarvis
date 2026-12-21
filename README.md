@@ -20,6 +20,7 @@ cd D:\Projects\Jarvis
 py -3 -m pip install -r requirements.txt
 py -3 tools/setup_voice.py        # JARVIS voice, one-time download (~109 MB)
 py -3 tools/setup_stt.py          # offline speech-to-text model, one-time (optional)
+py -3 tools/setup_wake.py         # "Hey Jarvis" wake-word model, one-time (~6 MB)
 py -3 main.py                     # or just double-click Jarvis.exe
 ```
 
@@ -62,18 +63,20 @@ draft custom Blender scripts.
   cached under `models/hf/`). Runs fully offline after the first download.
 - **Any local OpenAI-style server** (LM Studio, llama.cpp server, vLLM, Ollama):
   set `llm.backend: openai_compatible`, `llm.base_url`, `llm.model`.
-- **Voice wake word:** `py -3 -m pip install openwakeword` enables continuous
-  "Jarvis" / "Hey Jarvis" listening. Without it, use `Ctrl+Alt+J`.
+- **Voice wake word:** `openwakeword` is included in `requirements.txt`; run
+  `py -3 tools/setup_wake.py` once to download the "Hey Jarvis" ONNX model
+  (~6 MB). No PyAudio needed — audio is captured with `sounddevice`.
 
 ## Talking to Jarvis
 
 - **`Ctrl+Alt+J`** (configurable: `ui.hotkey`) — opens a dark text box just
-  below the capsule from anywhere in Windows. Type and press Enter; Esc closes.
+  below the capsule from anywhere in Windows. Type and press Enter; Esc cancels.
 - **Right-click the capsule** → *Type a command…* / Reset position / Hide text / Quit.
-- **Wake word** "Jarvis" (needs `openwakeword` + a cached STT model): speak your
-  request after it lights up; press `Ctrl+Alt+J` to type instead.
+- **Wake word** — say **"Hey Jarvis"** (needs the wake-word model and a cached
+  STT model). Jarvis switches to *Listening…*: speak your request within 5 s;
+  press `Ctrl+Alt+J` to type instead.
 - **Terminal** — if Jarvis was launched from a console, just type commands there.
-- **Drag** the capsule to move it (position is remembered).
+- **Drag** the capsule to move it (position is remembered and kept on-screen).
 
 ### What happens after you make a request
 1. **Small talk** (greetings, thanks, "what can you do?") is answered directly.
@@ -134,6 +137,7 @@ by hand (`skill.yaml`, `steps.py`, `NOTES.md`).
   the real no-LLM knowledge-draft flow (needs internet).
 - `py -3 tools/setup_voice.py --check` / `--play` — voice status / demo line.
 - `py -3 tools/setup_stt.py --check` / `--selftest` — STT status / self-test.
+- `py -3 tools/setup_wake.py --check` — wake-word model status.
 
 ## Project layout
 ```
@@ -150,12 +154,12 @@ core/web_learner.py         web research (ddgs, cache) + self-learning (learned 
 core/tts.py                 Piper JARVIS voice (Windows SAPI fallback), real loudness envelope
 core/stt.py                 faster-whisper + sounddevice microphone listening
 core/brain.py               optional local LLM (transformers or openai_compatible)
-core/wake_word.py           optional openWakeWord listener
+core/wake_word.py           openWakeWord "Hey Jarvis" listener (sounddevice + ONNX)
 core/memory.py              JSONL task log
 core/util.py                language detection, speech cleanup, JSON extraction
 ui/                         holo_window.py (Win32 layered window), orb_renderer.py (Pillow), pill_overlay.py (controller), text_input.py (type box)
 skills/                     built-in + learned skills (see skills/README.md)
-tools/                      setup_voice.py, setup_stt.py, demo_flow.py, preview_ui.py, showcase_ui.py
+tools/                      setup_voice.py, setup_stt.py, setup_wake.py, build_launcher.py, demo_flow.py, preview_ui.py, showcase_ui.py
 models/                     piper voice (models/piper/), optional HF LLM cache (models/hf/)
 logs/                       task_log.jsonl, skills/<run>/ logs, web_cache/, voice/
 config.yaml                 all settings
@@ -167,9 +171,13 @@ config.yaml                 all settings
 - **Jarvis.exe shows "already running" or exits at startup?** Only one Jarvis
   instance can run at a time — quit the existing capsule (right-click → Quit
   Jarvis) first. Startup errors are written to `logs\jarvis_console.log`.
-- **Wake word doesn't work?** `openwakeword` isn't installed or the STT model
-  isn't cached — use `Ctrl+Alt+J` / right-click, and run
-  `py -3 tools/setup_stt.py`.
+- **Wake word doesn't work?** Say **"Hey Jarvis"** (the openWakeWord model is
+  trained for that phrase), wait for the capsule to show *Listening…*, then
+  speak within 5 seconds. Check `logs\jarvis_console.log` for
+  `[WakeWord] openWakeWord ready` and `[WakeWord] Listening for wake words`.
+  If it says `Model files missing`, run `py -3 tools/setup_wake.py`; if it says
+  `Dependencies missing`, run `py -3 -m pip install -r requirements.txt`.
+  `Ctrl+Alt+J` / right-click always work as a fallback.
 - **Blender model fails?** Blender isn't installed or not at the configured
   path (`skills.blender.executable`). `skills.blender.dry_run: true` writes the
   script without launching Blender.

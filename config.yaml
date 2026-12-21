@@ -2,9 +2,11 @@
 # All paths are absolute Windows paths using forward slashes
 
 wake_words:
+  # Say "Hey Jarvis" - the bundled openWakeWord model (hey_jarvis_v0.1) is
+  # trained for that phrase. Run: py -3 tools/setup_wake.py
   - "jarvis"
   - "hey jarvis"
-  # Add custom wake words here (openWakeWord models go in models/wake_words/)
+  # Add custom wake words here (openWakeWord ONNX models go in models/wake_words/)
   # - "computer"
   # - "hey computer"
 

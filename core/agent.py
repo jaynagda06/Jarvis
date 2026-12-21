@@ -340,8 +340,12 @@ class JarvisAgent:
         self.ui.ask_input(prompt, placeholder)
 
     def _get_text(self, prompt: str, placeholder: str = "", subtext: str = "", shown_text: Optional[str] = None,
-                  state: str = "awaiting_answer") -> str:
-        """Wait for typed text. Re-opens the text box on hotkey/right-click; Esc hides it (still waiting)."""
+                  state: str = "awaiting_answer", cancel_on_escape: bool = False) -> str:
+        """Wait for typed text. Re-opens the text box on hotkey/right-click.
+
+        Esc hides the box while keeping an in-task question pending; for the
+        top-level command prompt (cancel_on_escape=True) Esc cancels back to idle.
+        """
         self._show_prompt(prompt, placeholder, subtext, shown_text, state)
         while self._running:
             try:
@@ -361,6 +365,11 @@ class JarvisAgent:
                 self.ui.set_text(shown_text if shown_text is not None else prompt, subtext or "")
                 self.ui.ask_input(prompt, placeholder)
             elif kind == "input_cancel":
+                if cancel_on_escape:
+                    self.ui.close_input()
+                    self.ui.set_state("idle")
+                    self.ui.set_text("", phrase("idle_hint", self._default_lang()))
+                    return ""
                 hint = (subtext + "  ·  " if subtext else "") + "Press Ctrl+Alt+J to type your answer"
                 self.ui.set_text(shown_text if shown_text is not None else prompt, hint[:120])
                 self.ui.set_state(state)
@@ -421,6 +430,8 @@ class JarvisAgent:
              subtext: str = "") -> None:
         spoken = sanitize_for_speech(text)
         shown = pill_text if pill_text is not None else self._pill_text(spoken)
+        if state_after == "idle" and not subtext:
+            subtext = phrase("idle_hint", lang)
         self.ui.set_state("speaking")
         self.ui.set_text(shown, subtext)
         played = False
@@ -514,14 +525,16 @@ class JarvisAgent:
                 else:
                     text = self._get_text(
                         prompt=phrase("ask_command", self._default_lang()),
-                        placeholder="Type a command…  (Enter to send, Esc to close)",
+                        placeholder="Type a command…  (Enter to send, Esc to cancel)",
                         subtext=phrase("idle_hint", self._default_lang()),
+                        cancel_on_escape=True,
                     )
             else:
                 text = self._get_text(
                     prompt=phrase("ask_command", self._default_lang()),
-                    placeholder="Type a command…  (Enter to send, Esc to close)",
+                    placeholder="Type a command…  (Enter to send, Esc to cancel)",
                     subtext=phrase("idle_hint", self._default_lang()),
+                    cancel_on_escape=True,
                 )
 
         request = self._strip_wake(text)
